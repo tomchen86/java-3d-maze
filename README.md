@@ -12,11 +12,13 @@ University, Taiwan, in spring 2022. It placed second among the course projects.
 | **Item box in a two-player match** | **Hint map in a multi-floor maze** |
 | ![An item box and the health bar](docs/images/item-box.jpg) | ![Hint map of the explored floor](docs/images/multi-floor-hint-map.jpg) |
 
-> **The source code is not in this repository yet.** The finished version shown here has not been
-> recovered so far; only an earlier development version has been found. For now this repository holds
-> the project report.
+> **The code here is a development version from 13 June 2022, not the finished game.** The screenshots
+> and the report show the finished version, which has not been recovered so far. See
+> [what is missing](#source-code).
 
 ## Features
+
+These describe the finished game.
 
 - **Normal mode:** find the way out of a single-floor maze within the time limit.
 - **3DMaze mode:** a maze over several floors, with a hint map of the parts already explored.
@@ -35,7 +37,36 @@ University, Taiwan, in spring 2022. It placed second among the course projects.
 
 The report covers these in more detail, along with the problems we met and what we left unsolved.
 
+## Source code
+
+The code in [`src`](src) is the newest version found so far. Compared with the finished game:
+
+- Normal mode, 3DMaze mode and the map editor are there, but reaching the goal does not end the game,
+  and the timer only counts down.
+- Two players can connect and see each other move, but both must run on the same computer, because the
+  address is fixed to `localhost`.
+- An item box is shown but cannot be picked up. Health, shooting and the player model are not there yet.
+
+The code is unchanged. The six texture images are replacements, because the source of the originals is
+unknown, so the walls look different from the screenshots.
+
+### Running it
+
+You need a JDK and the [JavaFX SDK](https://openjfx.io). It was tested with Java 21 and JavaFX 21.0.5 on
+macOS. Set `PATH_TO_FX` to the `lib` folder of the JavaFX SDK, then:
+
+```sh
+javac -encoding UTF-8 --module-path "$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml -d out src/*.java
+cp src/*.fxml src/*.jpg out/
+java --module-path "$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml -cp out Main
+```
+
+For two players, start the game twice, choose **Multi-Players** in both, then press **Host** in one and
+**Client** in the other.
+
 ## Controls
+
+Items and shooting are only in the finished game.
 
 | Input | Action |
 |---|---|
@@ -51,3 +82,8 @@ The report covers these in more detail, along with the problems we met and what 
 
 - [Final report in English](docs/final-report-en.md), with class diagram, flowchart and all screenshots
 - [Original report in Chinese (PDF)](docs/final-report-zh.pdf)
+
+## Credits
+
+The game and the report are our own work from 2022. [Claude](https://claude.com/claude-code) helped put this
+repository together: the README, the English translation of the report and the replacement textures.

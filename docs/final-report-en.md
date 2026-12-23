@@ -36,7 +36,13 @@ We started from the idea of simulating a real, physical maze, and designed three
 
 ## d. Flowchart
 
-Some labels were already cut off in the original.
+Some labels were already cut off in the original. In full, they read:
+
+- "Create Map"
+- "if you are client in multi-player mode your map change to host's map"
+- "choose single player or not"
+- "you should launch server before you press the host button"
+- "reach destination"
 
 <img src="images/flowchart.png" alt="Flowchart from the menu, through mode, map and player selection, to reaching the goal" width="560">
 
